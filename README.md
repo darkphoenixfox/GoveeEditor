@@ -52,6 +52,12 @@ Older Curtain Lights 2 projects open at their original size. To change grids, se
 - Add **Scrolling text** and adjust font, weight, size, spacing, speed and direction. Choose solid colors, gradients or alternating word colors. Click **T** on the layer to edit it.
 - Add **Fireworks** and choose up to four colors, burst radius, frequency and placement in front of or behind text. Click **✳** to edit the effect. Snow, blink and explode effects are also available.
 
+## Preview the curtain
+
+Select **Preview** to play the animation on simulated LED strands. Drag sideways to change the viewing angle, double-click to face the curtain straight on, or use the full-screen button. Press **Space** to pause and use the timeline to inspect individual frames.
+
+Adjust brightness, light bleed and room light to see how nearby colors blend. The initial spacing is estimated from the panel dimensions. Expand **LED spacing (mm)** to enter measured center-to-center distances. Preview settings only affect the simulation. The exported GIF keeps the original pixel colors and grid.
+
 ## Export to Govee Home
 
 **For a single Curtain Lights Pro panel, choose 30 × 32 · Pro native** next to **Export GIF**. Both example GIFs were tested on a Curtain Lights Pro using Govee Home for Android. They loaded pixel-perfect, with one pixel per LED and no cropping or upscaling required.

@@ -45,7 +45,26 @@ dialog{background:var(--panel);color:white;width:360px;border:1px solid #414552;
 dialog::backdrop{background:#04050ac9}#settings{margin:22px 0;line-height:1.6;color:#cbd0dd}
 label{display:flex;align-items:center;justify-content:space-between;margin:12px 0;gap:8px}
 dialog input{background:#101117;padding:8px;width:145px}dialog input[type=checkbox]{width:auto;accent-color:var(--accent)}
-dialog:has(#screen){width:85vw}#screen{width:100%;height:60vh}
+[hidden]{display:none!important}
+.viewTabs{display:flex;padding:3px;background:#0f1016;border:1px solid var(--line);border-radius:10px}
+.viewTabs button{height:30px;padding:0 12px;color:#a6acbf}
+.viewTabs [aria-selected=true]{background:#263e3a;color:var(--accent)}
+#theatre{min-height:0;display:grid;grid-template-columns:1fr 250px}
+#room{position:relative;min-width:0;min-height:0;background:#050609}
+#curtain{position:absolute;width:100%;height:100%;cursor:grab;touch-action:none;image-rendering:auto;object-fit:fill}
+#curtain:active{cursor:grabbing}
+#expand{position:absolute;right:14px;top:14px;background:#15171ebf;border-color:#ffffff20}
+#expand:hover{color:var(--accent)}
+#theatre label{flex-wrap:wrap;font-size:13px;gap:6px;margin:14px 0}
+#theatre output{font-variant-numeric:tabular-nums;color:var(--accent)}
+#theatre input[type=range]{width:100%;margin:0;accent-color:var(--accent);cursor:pointer}
+#theatre input[type=number]{background:#101117;width:76px;padding:5px}
+#theatre details{font-size:13px;margin:18px 0}
+#theatre summary{cursor:pointer}
+#theatre small,#simInfo{color:#a6acbf;line-height:1.55}
+#simInfo{margin:5px 0 22px;font-size:13px}
+@media(max-width:1240px){header{gap:4px;padding:0 10px}.viewTabs button{padding:0 7px}header strong{flex-shrink:0}header #name{width:115px}}
+@media(max-width:1140px){header strong{font-size:0;gap:0}header strong+i{display:none}header #name{width:95px}}
 @media(max-height:820px),(max-width:1100px){aside{padding:12px}hr{margin:14px 0}#tools button{height:47px}#palette{gap:6px}#palette button{max-height:27px;width:100%}nav{padding:0 8px;gap:1px}body{grid-template-rows:58px 1fr 160px}footer nav{height:49px}#effects button{height:40px}}
 
 

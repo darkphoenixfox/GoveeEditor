@@ -5,11 +5,12 @@
 <header>
 <strong><svg viewBox="0 0 32 32" width="32" height="32" fill="#61f0c1"><path d="M1 6h5v15H1zm8-4h5v24H9zm8 5h5v22h-5zm8-4h5v19h-5z"/></svg>Curtain Studio</strong>
 <i></i><input id="name" aria-label="Project name" maxlength="60" title="Rename project"><span data-i="pen"></span>
-<b></b><button id="new" data-i="plus">New</button><button id="open" data-i="folder">Open</button><button id="save" data-i="save">Save</button><i></i>
+<b></b><div class="viewTabs" role="tablist" aria-label="Workspace"><button id="edit" role="tab" aria-selected="true" aria-controls="editor" data-i="pen">Editor</button><button id="preview" role="tab" aria-selected="false" aria-controls="theatre" data-i="eye" tabindex="-1">Preview</button></div><b></b>
+<button id="new" data-i="plus">New</button><button id="open" data-i="folder">Open</button><button id="save" data-i="save">Save</button><i></i>
 <select id="layout" aria-label="GIF export size"></select>
 <button class="primary" id="export" data-i="download">Export GIF</button>
 </header>
-<main>
+<main id="editor" role="tabpanel" aria-labelledby="edit">
 <aside>
 <h3>Tools</h3><div id="tools"></div>
 <hr><h3>Color</h3>
@@ -22,7 +23,7 @@
 <button id="undo" data-i="undo" title="Undo (Ctrl+Z)"></button><button id="redo" data-i="redo" title="Redo (Ctrl+Y)"></button>
 <i></i><button id="grid" data-i="grid" class="on">Grid</button><button id="onion" data-i="onion">Onion skin</button></nav>
 <div id="stage"><canvas id="board"></canvas></div>
-<nav class="status"><span id="coords"></span><b></b><button id="minus" data-i="minus" title="Zoom out"></button><button id="zoom" title="Fit to window"></button><button id="plus" data-i="plus" title="Zoom in"></button><i></i><button id="preview" data-i="eye">Preview</button></nav>
+<nav class="status"><span id="coords"></span><b></b><button id="minus" data-i="minus" title="Zoom out"></button><button id="zoom" title="Fit to window"></button><button id="plus" data-i="plus" title="Zoom in"></button></nav>
 </section>
 <aside>
 <div class="row"><h3>Layers</h3><b></b><button id="addLayer" title="Add layer" data-i="plus"></button></div>
@@ -33,6 +34,25 @@
 <div id="effects"></div>
 </aside>
 </main>
+<div id="theatre" role="tabpanel" aria-labelledby="preview" hidden>
+ <div id="room"><canvas id="curtain" aria-label="Simulated LED curtain. Drag sideways to rotate."></canvas>
+ <button id="expand" title="Toggle full screen" aria-label="Toggle full screen" data-i="expand"></button></div>
+ <aside>
+  <h2 id="simModel"></h2><p id="simInfo"></p>
+  <h3>Lighting</h3>
+  <label>Brightness<output for="intensity"></output><input id="intensity" type="range" min="0" max="100" value="90"></label>
+  <label>Light bleed<output for="bleed"></output><input id="bleed" type="range" min="0" max="100" value="60"></label>
+  <label>Room light<output for="ambient"></output><input id="ambient" type="range" min="0" max="100" value="18"></label>
+  <hr><h3>View</h3>
+  <label>Viewing angle<output for="angle"></output><input id="angle" type="range" min="-60" max="60" value="0"></label>
+  <details><summary>LED spacing (mm)</summary>
+   <label>Horizontal<input type="number" id="pitchX" min="20" max="150" step="0.1"></label>
+   <label>Vertical<input type="number" id="pitchY" min="20" max="150" step="0.1"></label>
+   <small>Estimated from panel dimensions. Enter measured center-to-center distances to adjust.</small>
+  </details>
+  <button class="box" id="resetView" data-i="undo">Reset preview</button>
+ </aside>
+</div>
 <footer>
 <nav><h2>Timeline</h2><i></i><button id="prev" title="Previous frame" data-i="prev"></button><button id="play" class="primary" title="Play or pause (Space)" data-i="play"></button><button id="next" title="Next frame" data-i="next"></button><span id="count"></span>
 <select id="fps" aria-label="Playback speed"></select>
@@ -40,4 +60,4 @@
 <div id="frames"></div></footer>
 <input hidden type="file" id="project" accept=".json"><input hidden type="file" id="file" accept="image/*">
 <dialog><form method="dialog"><h2 id="heading"></h2><div id="settings"></div><div class="row"><b></b><button type="button" id="cancel">Cancel</button><button class="primary" id="ok">Apply</button></div></form></dialog>
-<script src="gif.js"></script><script src="banner.js"></script><script src="fireworks.js"></script><script src="studio.js"></script><script src="text-ui.js"></script><script src="fireworks-ui.js"></script></html>
+<script src="gif.js"></script><script src="banner.js"></script><script src="fireworks.js"></script><script src="studio.js"></script><script src="text-ui.js"></script><script src="fireworks-ui.js"></script><script src="preview.js"></script></html>

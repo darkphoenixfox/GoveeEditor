@@ -1,5 +1,6 @@
 ﻿const $=id=>document.getElementById(id)
 const paths={
+expand:'M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6',
 pen:'M4 16 17 3l4 4L8 20l-5 1z M14 6l4 4',erase:'M3 14 14 3l7 7-11 11H9z M8 9l7 7 M10 21h11',
 fill:'M3 12 13 2l9 9-10 10z M3 12h18 M5 2l8 8 M21 16q-4 5 0 5t0-5',
 line:'M4 20 20 4',rect:'M3 5h18v14H3z',circle:'M12 3a9 9 0 1 1-.01 0',
@@ -82,6 +83,7 @@ function bitmap(canvas,a){
  a.forEach((v,i)=>{if(v>=0){ctx.fillStyle=rgb(v);ctx.fillRect(i%p.w,Math.floor(i/p.w),1,1)}})
 }
 function draw(){
+ if(!$('theatre').hidden)return drawCurtain(composite(f))
  const stage=$('stage'),s=Math.max(2,Math.min((stage.clientWidth-48)/p.w,(stage.clientHeight-48)/p.h))*zoom
  const d=devicePixelRatio
  board.width=Math.round(p.w*s*d);board.height=Math.round(p.h*s*d)
@@ -95,7 +97,6 @@ function draw(){
   ctx.fillStyle=grid&&!v?'#21232c':rgb(v);ctx.fillRect(...rect)
   if(ghost&&ghost[i]!==v){ctx.globalAlpha=.38;ctx.fillStyle=rgb(ghost[i]);ctx.fillRect(...rect);ctx.globalAlpha=1}
  })
- if($('screen'))bitmap($('screen'),a)
  $('zoom').textContent=Math.round(zoom*100)+'%'
 }
 function button(parent,html,fn,title=''){
@@ -106,7 +107,7 @@ function display(){
  $('count').textContent=(f+1)+' / '+p.frames.length
  Array.from($('frames').children).forEach((e,i)=>e.classList.toggle('on',i===f))
  $('frames').children[f].scrollIntoView({block:'nearest',inline:'nearest'})
- $('layers').querySelectorAll('canvas').forEach((c,j)=>bitmap(c,p.frames[f].at(-j-1)))
+ if($('theatre').hidden)$('layers').querySelectorAll('canvas').forEach((c,j)=>bitmap(c,p.frames[f].at(-j-1)))
 }
 function render(){
  updateExportSizes()
@@ -143,7 +144,6 @@ function toggle(){if(timer){stop();draw()}else{$('play').innerHTML=icon('pause')
 $('play').onclick=toggle
 $('prev').onclick=()=>{stop();step(-1)}
 $('next').onclick=()=>{stop();step(1)}
-$('preview').onclick=()=>{ask('Animation preview','<canvas id="screen"></canvas>',()=>{},'Done');$('cancel').hidden=true;$('cancel').style.display='none';toggle()}
 dialog.onclose=()=>{stop();$('settings').replaceChildren();$('cancel').style.display='';$('cancel').hidden=false;draw()}
 $('undo').onclick=()=>restore(historyBack,future)
 $('redo').onclick=()=>restore(future,historyBack)
@@ -388,12 +388,13 @@ $('export').onclick=()=>{
  ask('GIF color limit','Frame '+(over+1)+' exceeds 256 colors. Export will reduce colors only on affected frames. Your project stays unchanged.',save,'Reduce and export')
 }
 document.onkeydown=e=>{
+ if(e.defaultPrevented)return
  if(dialog.open||stroke||['INPUT','SELECT'].includes(e.target.tagName))return
  let k=e.key.toLowerCase(),id
  if(e.ctrlKey||e.metaKey)id=({z:e.shiftKey?'redo':'undo',y:'redo',d:'copy',s:'save'})[k]
  else{
   id=({' ':'play',arrowleft:'prev',arrowright:'next',i:'pick'})[k]
-  for(let el of $('tools').children)if(el.dataset.key===k.toUpperCase())el.click()
+  if($('theatre').hidden)for(let el of $('tools').children)if(el.dataset.key===k.toUpperCase())el.click()
  }
  if(id){e.preventDefault();$(id).click()}
 }
