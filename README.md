@@ -9,7 +9,7 @@ Both animations were designed on a 20 × 26 LED grid. The previews below are the
 | Happy 2027 | Starlight Fireworks |
 | :---: | :---: |
 | ![Scrolling blue and gold Happy 2027 lettering with foreground fireworks](Happy%202027%20-%20Gradient%20-%20Android.gif) | ![Fireworks form a heart, star, butterfly and smiley face against a twinkling sky](Starlight%20Fireworks%20-%20Android.gif) |
-| [Android GIF](Happy%202027%20-%20Gradient%20-%20Android.gif) · [Native GIF](Happy%202027%20-%20Gradient.gif) · [Editable project](Happy%202027%20-%20Gradient.curtain.json) | [Android GIF](Starlight%20Fireworks%20-%20Android.gif) · [Native GIF](Starlight%20Fireworks.gif) · [Editable project](Starlight%20Fireworks.curtain.json) |
+| [Android GIF](Happy%202027%20-%20Gradient%20-%20Android.gif) · [Editable project](Happy%202027%20-%20Gradient.curtain.json) | [Android GIF](Starlight%20Fireworks%20-%20Android.gif) · [Editable project](Starlight%20Fireworks.curtain.json) |
 
 ## Run locally
 
