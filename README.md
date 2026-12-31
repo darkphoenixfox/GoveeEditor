@@ -54,6 +54,8 @@ Older Curtain Lights 2 projects open at their original size. To change grids, se
 
 ## Preview the curtain
 
+![Curtain Studio’s Preview tab showing Sunset Lake on a simulated 30 × 32 LED curtain, with lighting and viewing angle controls beside the animation](curtain-preview.png)
+
 Select **Preview** to play the animation on simulated LED strands. Drag sideways to change the viewing angle, double-click to face the curtain straight on, or use the full-screen button. Press **Space** to pause and use the timeline to inspect individual frames.
 
 Adjust brightness, light bleed and room light to see how nearby colors blend. The initial spacing is estimated from the panel dimensions. Expand **LED spacing (mm)** to enter measured center-to-center distances. Preview settings only affect the simulation. The exported GIF keeps the original pixel colors and grid.
