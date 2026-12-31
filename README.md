@@ -2,6 +2,8 @@
 
 Draw and animate pixel art for Govee LED curtains. Curtain Studio runs offline in a desktop browser and exports looping GIFs for Govee Home.
 
+![Curtain Studio editing a heart-shaped firework on the 30 × 32 Pro grid, with the drawing tools, layers and animation timeline visible](curtain-studio.png)
+
 ## Examples
 
 Both examples are drawn directly on the **Curtain Lights Pro** grid. The previews are enlarged for readability. Download the original 30 × 32 GIFs or open the editable projects in Curtain Studio.
@@ -32,7 +34,7 @@ Select the model and grid under **New** or use the selector above the canvas. Di
 
 | Model | Canvas | LEDs | Export sizes |
 | --- | --- | ---: | --- |
-| [Curtain Lights Pro](https://us.govee.com/products/govee-curtain-lights-pro), one panel (default) | 30 × 32 | 960 | 30 × 32 or 150 × 160 |
+| [Curtain Lights Pro](https://us.govee.com/products/govee-curtain-lights-pro), one panel (default) | 30 × 32 | 960 | **30 × 32 native (recommended)** or 150 × 160 |
 | Curtain Lights Pro, two panels | 60 × 32 | 1,920 | 60 × 32 or 300 × 160 |
 | Curtain Lights Pro, three panels | 90 × 32 | 2,880 | 90 × 32 or 450 × 160 |
 | [Curtain Lights 2](https://eu.govee.com/products/govee-curtain-lights-2), H70B3 | 20 × 26 | 520 | 20 × 26 plus crop presets |
@@ -50,10 +52,10 @@ Older Curtain Lights 2 projects open at their original size. To change grids, se
 
 ## Export to Govee Home
 
-Choose an output size next to **Export GIF**.
+**For a single Curtain Lights Pro panel, choose 30 × 32 · Pro native** next to **Export GIF**. Both example GIFs were tested on a Curtain Lights Pro using Govee Home for Android. They loaded pixel-perfect, with one pixel per LED and no cropping or upscaling required.
 
-- **Pro native** saves one pixel per LED. The single-panel 30 × 32 preset matches the DIY effect size observed in Govee Home.
-- **Pro 5×** expands each cell into a solid 5 × 5 block. The single-panel version matches the observed 150 × 160 crop cache.
+- **Pro native** also supports 60 × 32 for two panels and 90 × 32 for three panels.
+- **Pro 5×** is an optional enlarged export that expands each cell into a solid 5 × 5 block.
 - **Curtain Lights 2** supports native exports at all three sizes. The 20 × 26 grid also offers Android crop (220 × 234), square (260 × 260) and two 15:16 test sizes (150 × 160 and 30 × 32).
 
 Transfer the GIF to your phone, open the curtain's DIY controls in Govee Home and import the GIF. Check the edges in the crop preview before confirming. The Android preset approximates an observed crop box. Actual mapping may vary by app version and curtain model.
