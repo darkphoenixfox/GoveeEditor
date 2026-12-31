@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id)
+﻿const $=id=>document.getElementById(id)
 const paths={
 pen:'M4 16 17 3l4 4L8 20l-5 1z M14 6l4 4',erase:'M3 14 14 3l7 7-11 11H9z M8 9l7 7 M10 21h11',
 fill:'M3 12 13 2l9 9-10 10z M3 12h18 M5 2l8 8 M21 16q-4 5 0 5t0-5',
@@ -21,11 +21,11 @@ prev:'M5 5v14 M19 5 8 12l11 7z',next:'M19 5v14 M5 5l11 7-11 7z',play:'M6 4l13 8-
 copy:'M8 8h13v13H8z M4 16H3V3h13v1'}
 const icon=k=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="'+(k==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 document.querySelectorAll('[data-i]').forEach(e=>{if(!e.textContent)e.classList.add('icon');e.innerHTML=icon(e.dataset.i)+e.innerHTML})
-const H=26,board=$('board'),dialog=document.querySelector('dialog'),rgb=n=>'#'+n.toString(16).padStart(6,'0')
+const board=$('board'),dialog=document.querySelector('dialog'),rgb=n=>'#'+n.toString(16).padStart(6,'0')
 let p,f=0,l=0,tool='pen',color=0x65efbd,zoom=1,grid=true,onion=false,timer,stroke,historyBack=[],future=[]
-const blank=()=>Array(p.w*H).fill(-1),layer=name=>({name,visible:true}),current=()=>p.frames[f][l]
+const blank=()=>Array(p.w*p.h).fill(-1),layer=name=>({name,visible:true}),current=()=>p.frames[f][l]
 function sunset(){
- const w=20,frames=[]
+ const w=20,H=26,frames=[]
  for(let t=0;t<12;t++){
   const sky=[],land=Array(w*H).fill(-1),stars=land.slice()
   const bands='181245 211456 311968 47227a 642789 873295 a53697 ca4198 ed4c91 fc6585 ff8177 ff996b ffb967 ffc870 ff975a ff765e e85480 b74099 8539a3 662fa0 4d298e 422780 32206e 291c60 201755 151347'.split(' ').map(x=>parseInt(x,16))
@@ -58,7 +58,7 @@ function sunset(){
   }
   frames.push([sky,land,stars])
  }
- return {name:'Sunset Lake',w,fps:8,layers:['Sunset','Mountains','Starlight'].map(layer),frames}
+ return {name:'Sunset Lake',w,h:H,fps:8,layers:['Sunset','Mountains','Starlight'].map(layer),frames}
 }
 function snapshot(){return {p:structuredClone(p),f,l}}
 function record(){stop();historyBack.push(snapshot());if(historyBack.length>32)historyBack.shift();future=[]}
@@ -77,15 +77,15 @@ function composite(index,replacement=-1,preview=null,options=null){
  return Fireworks.compose(p.w,layers,frame)
 }
 function bitmap(canvas,a){
- canvas.width=p.w;canvas.height=H
+ canvas.width=p.w;canvas.height=p.h
  const ctx=canvas.getContext('2d')
  a.forEach((v,i)=>{if(v>=0){ctx.fillStyle=rgb(v);ctx.fillRect(i%p.w,Math.floor(i/p.w),1,1)}})
 }
 function draw(){
- const stage=$('stage'),s=Math.max(2,Math.min((stage.clientWidth-48)/p.w,(stage.clientHeight-48)/H))*zoom
+ const stage=$('stage'),s=Math.max(2,Math.min((stage.clientWidth-48)/p.w,(stage.clientHeight-48)/p.h))*zoom
  const d=devicePixelRatio
- board.width=Math.round(p.w*s*d);board.height=Math.round(H*s*d)
- board.style.width=p.w*s+'px';board.style.height=H*s+'px'
+ board.width=Math.round(p.w*s*d);board.height=Math.round(p.h*s*d)
+ board.style.width=p.w*s+'px';board.style.height=p.h*s+'px'
  const ctx=board.getContext('2d'),a=composite(f),ghost=onion&&!timer&&p.frames.length>1?composite((f+p.frames.length-1)%p.frames.length):null
  ctx.fillStyle='#070810';ctx.fillRect(0,0,board.width,board.height)
  const step=s*d,g=grid?Math.max(1,Math.round(step*.1)):0
@@ -110,8 +110,8 @@ function display(){
 }
 function render(){
  updateExportSizes()
- $('name').value=p.name;$('size').value=p.w;$('fps').value=p.fps
- $('coords').textContent=p.w+' × 26   ·   '+p.w*26+' LEDs'
+ $('name').value=p.name;$('size').value=gridID(p.w,p.h);$('fps').value=p.fps
+ $('coords').textContent=p.w+' × '+p.h+'   ·   '+p.w*p.h+' LEDs'
  $('undo').disabled=!historyBack.length;$('redo').disabled=!future.length
  $('up').disabled=l===p.layers.length-1;$('down').disabled=l===0
  $('removeLayer').disabled=p.layers.length===1
@@ -158,25 +158,41 @@ function ask(title,content,action,label='Apply'){
  dialog.showModal()
 }
 $('cancel').onclick=()=>dialog.close()
-const sizes=[20,40,60],speeds=[1,2,4,5,6,8,10,12,15,20,25,30]
-for(let w of sizes)$('size').add(new Option(w+' × 26',w))
+const gridID=(w,h)=>w+'x'+h
+const sizes=['30x32','60x32','90x32','20x26','40x26','60x26']
+const speeds=[1,2,4,5,6,8,10,12,15,20,25,30]
+function gridLabel(id){
+ const [w,h]=id.split('x')
+ return (h==='32'?'Curtain Lights Pro':'Curtain Lights 2')+' · '+w+' × '+h
+}
+for(const id of sizes)$('size').add(new Option(gridLabel(id),id))
 for(let n of speeds)$('fps').add(new Option(n+' FPS',n))
 $('fps').onchange=()=>{record();p.fps=+$('fps').value;render()}
 $('name').onchange=()=>{record();p.name=$('name').value.trim()||'Untitled';render()}
+function resizeGrid(w,h,stretch){
+ p.frames=p.frames.map(frame=>frame.map(a=>Array.from({length:w*h},(_,i)=>{
+  const x=stretch?Math.floor((i%w+.5)*p.w/w):i%w+(p.w-w)/2
+  const y=stretch?Math.floor((Math.floor(i/w)+.5)*p.h/h):Math.floor(i/w)+(p.h-h)/2
+  return x<0||x>=p.w||y<0||y>=p.h?-1:a[y*p.w+x]
+ })))
+ for(const {banner} of p.layers)if(banner){
+  const top=stretch?Math.round(banner.top*h/p.h):banner.top+(h-p.h)/2
+  banner.height=Math.min(h,stretch?Math.max(7,Math.round(banner.height*h/p.h)):banner.height)
+  banner.top=Math.max(0,Math.min(top,h-banner.height))
+ }
+ p.w=w;p.h=h;zoom=1
+}
 $('size').onchange=()=>{
- const w=+$('size').value;$('size').value=p.w
- ask('Resize to '+w+' × 26','<label>All frames<select id="fit"><option>Center and crop</option><option>Stretch</option></select></label>',()=>{
-  record()
-  p.frames=p.frames.map(frame=>frame.map(a=>Array.from({length:w*H},(_,i)=>{
-   const x=$('fit').selectedIndex?Math.floor((i%w+.5)*p.w/w):i%w+(p.w-w)/2
-   return x<0||x>=p.w?-1:a[Math.floor(i/w)*p.w+x]
-  })))
-  p.w=w;zoom=1
+ const [w,h]=$('size').value.split('x').map(Number);$('size').value=gridID(p.w,p.h)
+ ask('Resize to '+w+' × '+h,'<label>All frames<select id="fit"><option>Center and crop</option><option>Stretch</option></select></label>',()=>{
+  record();resizeGrid(w,h,$('fit').selectedIndex===1)
  })
 }
 const num=(label,id,value,max)=>'<label>'+label+'<input id="'+id+'" type="number" min="1" max="'+max+'" required value="'+value+'"></label>'
-$('new').onclick=()=>ask('New animation','<label>Project<input id="title" value="Untitled" maxlength="60"></label><label>Curtain<select id="width">'+sizes.map((w,i)=>'<option value="'+w+'">'+w+' × 26 · H70B'+(i+3)+'</option>').join('')+'</select></label>'+num('Frames','length',12,300),()=>{
- record();p={name:$('title').value.trim()||'Untitled',w:+$('width').value,fps:8,layers:[layer('Layer 1')]}
+$('new').onclick=()=>ask('New animation','<label>Project<input id="title" value="Untitled" maxlength="60"></label><label>Curtain<select id="width">'+sizes.map(w=>'<option value="'+w+'">'+gridLabel(w)+'</option>').join('')+'</select></label>'+num('Frames','length',12,300),()=>{
+ record()
+ const [w,h]=$('width').value.split('x').map(Number)
+ p={name:$('title').value.trim()||'Untitled',w,h,fps:8,layers:[layer('Layer 1')]}
  p.frames=Array.from({length:+$('length').value},()=>[blank()]);l=f=0;zoom=1
 },'Create')
 function insert(copy){
@@ -212,7 +228,7 @@ $('color').oninput=e=>tint(parseInt(e.target.value.slice(1),16))
 $('hex').onchange=e=>tint(/^#?[a-f0-9]{6}$/i.test(e.target.value)?parseInt(e.target.value.replace('#',''),16):color)
 function point(e){
  const r=board.getBoundingClientRect()
- return [Math.max(0,Math.min(p.w-1,Math.floor((e.clientX-r.left)*p.w/r.width))),Math.max(0,Math.min(H-1,Math.floor((e.clientY-r.top)*H/r.height)))]
+ return [Math.max(0,Math.min(p.w-1,Math.floor((e.clientX-r.left)*p.w/r.width))),Math.max(0,Math.min(p.h-1,Math.floor((e.clientY-r.top)*p.h/r.height)))]
 }
 board.oncontextmenu=e=>e.preventDefault()
 board.onpointerdown=e=>{
@@ -246,7 +262,7 @@ board.onpointermove=e=>{
  draw()
 }
 board.onlostpointercapture=()=>{stroke=null;render()}
-board.onpointerleave=()=>{$('coords').textContent=p.w+' × 26   ·   '+p.w*26+' LEDs'}
+board.onpointerleave=()=>{$('coords').textContent=p.w+' × '+p.h+'   ·   '+p.w*p.h+' LEDs'}
 for(const [kind,name] of [['snow','Snow'],['blink','Blink'],['explode','Explode']]){
  button('effects',icon(kind)+name+'<b></b>'+icon('right'),()=>{
   const snow=kind==='snow',blink=kind==='blink'
@@ -260,19 +276,19 @@ for(const [kind,name] of [['snow','Snow'],['blink','Blink'],['explode','Explode'
     while(p.frames.length<n)p.frames.push(structuredClone(p.frames.at(-1)))
     if(!snow)p.layers[l].visible=false
     addLayer(name)
-    const flakes=Array.from({length:m},()=>[Math.floor(Math.random()*p.w),Math.random()*H])
+    const flakes=Array.from({length:m},()=>[Math.floor(Math.random()*p.w),Math.random()*p.h])
     const particles=[]
     source.forEach((c,i)=>{if(c>=0)particles.push({x:i%p.w,y:Math.floor(i/p.w),c,s:.5+Math.random()})})
     const mean=k=>particles.reduce((sum,o)=>sum+o[k],0)/particles.length
     const cx=mean('x'),cy=mean('y')
     for(let j=0;j<n;j++){
      const a=p.frames[j][l],t=j/Math.max(1,n-1)
-     if(snow)for(let [x,y] of flakes)a[Math.floor((y+H*j/n)%H)*p.w+x]=color
+     if(snow)for(let [x,y] of flakes)a[Math.floor((y+p.h*j/n)%p.h)*p.w+x]=color
      else if(blink){if(Math.floor(j/m)%2===0)p.frames[j][l]=source.slice()}
      else for(const o of particles){
       const theta=o.x===cx&&o.y===cy?o.s*9:Math.atan2(o.y-cy,o.x-cx)
       const x=Math.round(o.x+m*t*o.s*Math.cos(theta)),y=Math.round(o.y+m*t*o.s*Math.sin(theta)+4*t*t)
-      if(x>=0&&x<p.w&&y>=0&&y<H)a[y*p.w+x]=o.c
+      if(x>=0&&x<p.w&&y>=0&&y<p.h)a[y*p.w+x]=o.c
      }
     }
     f=0
@@ -313,13 +329,13 @@ $('file').onchange=async e=>{
  let img
  try{img=await createImageBitmap(file)}catch{return alert('Cannot read this image. Try PNG or JPEG.')}
  ask('Import still image','<label>Resize<select id="fit"><option>Fit</option><option>Fill and crop</option><option>Stretch</option></select></label><label>Sampling<select id="sample"><option>Smooth</option><option>Nearest pixel</option></select></label><label>Palette<select id="limit"><option value="240">Up to 240 colors</option><option value="128">Up to 128 colors</option><option value="0">Keep all colors</option></select></label><label>All frames<input type="checkbox" checked id="all"></label>Import adds a new layer. Limiting the palette can change colors.',()=>{
-  const canvas=document.createElement('canvas');canvas.width=p.w;canvas.height=H
+  const canvas=document.createElement('canvas');canvas.width=p.w;canvas.height=p.h
   const ctx=canvas.getContext('2d'),mode=$('fit').selectedIndex
   ctx.imageSmoothingEnabled=!$('sample').selectedIndex;ctx.imageSmoothingQuality='high'
-  const scale=(mode===0?Math.min:Math.max)(p.w/img.width,H/img.height)
-  let w=mode===2?p.w:Math.round(img.width*scale)||1,h=mode===2?H:Math.round(img.height*scale)||1
-  ctx.drawImage(img,Math.floor((p.w-w)/2),Math.floor((H-h)/2),w,h)
-  const data=ctx.getImageData(0,0,p.w,H).data
+  const scale=(mode===0?Math.min:Math.max)(p.w/img.width,p.h/img.height)
+  let w=mode===2?p.w:Math.round(img.width*scale)||1,h=mode===2?p.h:Math.round(img.height*scale)||1
+  ctx.drawImage(img,Math.floor((p.w-w)/2),Math.floor((p.h-h)/2),w,h)
+  const data=ctx.getImageData(0,0,p.w,p.h).data
   let a=blank().map((_,i)=>data[4*i+3]<128?-1:data[4*i]<<16|data[4*i+1]<<8|data[4*i+2])
   if(+$('limit').value)a=reduceColors(a,+$('limit').value)
   record();addLayer(file.name)
@@ -336,29 +352,38 @@ $('project').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;e.target.value=''
  try{
   const q=JSON.parse(await file.text())
-  if(typeof q.name!=='string'||!sizes.includes(q.w)||!speeds.includes(q.fps)||!q.layers.length||!q.layers.every(o=>typeof o.name==='string'&&typeof o.visible==='boolean')||!q.frames.length||!q.frames.every(frame=>frame.length===q.layers.length&&frame.every(a=>a.length===q.w*H&&a.every(c=>Number.isInteger(c)&&c>=-1&&c<=16777215))))throw Error()
+  q.h??=26
+  if(!Number.isInteger(q.w)||!Number.isInteger(q.h)||typeof q.name!=='string'||!sizes.includes(gridID(q.w,q.h))||!speeds.includes(q.fps)||!q.layers.length||!q.layers.every(o=>typeof o.name==='string'&&typeof o.visible==='boolean')||!q.frames.length||!q.frames.every(frame=>frame.length===q.layers.length&&frame.every(a=>a.length===q.w*q.h&&a.every(c=>Number.isInteger(c)&&c>=-1&&c<=16777215))))throw Error()
   record();p=q;f=0;l=p.layers.length-1;zoom=1;render()
  }catch{alert('Invalid Curtain Studio project.')}
 }
 function updateExportSizes(){
  const select=$('layout')
- if(select.dataset.grid===String(p.w))return
- select.dataset.grid=p.w
- const layouts=gifLayouts(p.w,H)
- select.replaceChildren(...layouts.map(o=>new Option(o.width+' × '+o.height+' · '+o.label,o.label)))
+ if(select.dataset.grid===gridID(p.w,p.h))return
+ select.dataset.grid=gridID(p.w,p.h)
+ const layouts=gifLayouts(p.w,p.h)
  const help={
   'Android crop':'Fits the slightly taller crop box seen in Govee Home. Each LED fills an 11 × 9 block. Leave the image centered at the default zoom.',
+  'Govee crop cache':'Matches user_crop_gif.gif. Test input at the size Govee Home saved after cropping.',
+  'Govee DIY effect':'Matches diy_effect_gif.gif. Test input at the saved effect size. The app may still resample it.',
   'Square':'For a square crop box. Each LED fills a 13 × 10 block.',
+  'Pro native':'One pixel per LED across the selected Pro grid.',
+  'Pro 5×':'Each LED fills a 5 × 5 block for an enlarged import.',
   'Native grid':'One pixel per LED. Use when the app accepts the original aspect ratio.'
  }
+ select.replaceChildren(...layouts.map(o=>{
+  const option=new Option(o.width+' × '+o.height+' · '+o.label,o.label)
+  option.title=help[o.label]
+  return option
+ }))
  select.onchange=()=>select.title=help[select.value]
  select.onchange()
 }
 $('export').onclick=()=>{
  const frames=p.frames.map((_,i)=>composite(i))
- const layout=gifLayouts(p.w,H)[$('layout').selectedIndex]
+ const layout=gifLayouts(p.w,p.h)[$('layout').selectedIndex]
  const over=frames.findIndex(a=>new Set(a).size>256)
- const save=()=>download(exportLayout(layout,p.w,H,over<0?frames:frames.map(a=>reduceColors(a,256)),p.fps),'image/gif',layout.suffix+'.gif')
+ const save=()=>download(exportLayout(layout,p.w,p.h,over<0?frames:frames.map(a=>reduceColors(a,256)),p.fps),'image/gif',layout.suffix+'.gif')
  if(over<0)return save()
  ask('GIF color limit','Frame '+(over+1)+' exceeds 256 colors. Export will reduce colors only on affected frames. Your project stays unchanged.',save,'Reduce and export')
 }
@@ -372,7 +397,7 @@ document.onkeydown=e=>{
  }
  if(id){e.preventDefault();$(id).click()}
 }
-p=sunset();l=2;choose(tool);tint(color);render()
+p=sunset();resizeGrid(30,32,true);l=2;choose(tool);tint(color);render()
 new ResizeObserver(draw).observe($('stage'))
 
 $("name").nextElementSibling.onclick=()=>$("name").select()

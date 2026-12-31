@@ -1,4 +1,4 @@
-// A five-column LED alphabet. Each number encodes one row from left to right.
+﻿// A five-column LED alphabet. Each number encodes one row from left to right.
 const Banner=(()=>{
  const alphabet={
  A:[14,17,17,31,17,17,17],B:[30,17,17,30,17,17,30],C:[15,16,16,16,16,16,15],
@@ -74,8 +74,8 @@ const Banner=(()=>{
   }
   if(!dots.length)throw Error('Enter a message.')
   const period=x+o.gap
-  return {period,frame(w,shift){
-   const pixels=Array(w*26).fill(-1)
+  return {period,frame(w,shift,height=26){
+   const pixels=Array(w*height).fill(-1)
    for(const [dx,y,c] of dots){
     for(let i=((dx+shift)%period+period)%period;i<w;i+=period)pixels[y*w+i]=c
    }

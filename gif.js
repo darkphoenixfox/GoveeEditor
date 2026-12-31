@@ -1,9 +1,14 @@
-// The Android crop preset approximates the measured 562 x 599 viewport.
-// Enlarge each LED to a solid rectangle without blending neighbouring cells.
+﻿// The two 15:16 sizes match the observed Govee Home cache stages.
 function gifLayouts(w,h){
+ if(h===32&&[30,60,90].includes(w))return [
+  {label:'Pro native',width:w,height:h,suffix:' - '+w+'x'+h},
+  {label:'Pro 5×',width:w*5,height:h*5,suffix:' - '+w*5+'x'+h*5}
+ ]
  const options=[{label:'Native grid',width:w,height:h,suffix:''}]
  if(w===20&&h===26)options.unshift(
   {label:'Android crop',width:220,height:234,suffix:' - Android'},
+  {label:'Govee crop cache',width:150,height:160,suffix:' - 150x160 Govee Crop'},
+  {label:'Govee DIY effect',width:30,height:32,suffix:' - 30x32 Govee DIY'},
   {label:'Square',width:260,height:260,suffix:' - Square'}
  )
  return options
@@ -11,8 +16,9 @@ function gifLayouts(w,h){
 function exportLayout(layout,w,h,frames,fps){
  const {width,height}=layout
  if(width===w&&height===h)return encodeGif(w,h,frames,fps)
+ // Sample pixel centers to avoid a directional shift at fractional scales.
  const source=Array.from({length:width*height},(_,i)=>
-  Math.floor(Math.floor(i/width)*h/height)*w+Math.floor((i%width)*w/width))
+  Math.floor((Math.floor(i/width)+.5)*h/height)*w+Math.floor((i%width+.5)*w/width))
  // Expand just one frame at a time for long animations.
  return encodeGif(width,height,frames,fps,frame=>source.map(i=>frame[i]))
 }

@@ -4,3 +4,11 @@ node_modules/
 Thumbs.db
 .DS_Store
 *.log
+
+# Local comparison exports of the two bundled examples
+Happy 2027 - Gradient - 150x160.gif
+Happy 2027 - Gradient - Android.gif
+Starlight Fireworks - 150x160.gif
+Starlight Fireworks - Android.gif
+Starlight Fireworks - 150x160 Govee Crop.gif
+Starlight Fireworks - 30x32 Govee DIY.gif

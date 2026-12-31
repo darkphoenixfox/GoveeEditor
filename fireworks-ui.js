@@ -1,4 +1,4 @@
-const fireButton=button('effects',icon('explode')+'Fireworks<b></b>'+icon('right'),()=>fireworksDialog(false))
+﻿const fireButton=button('effects',icon('explode')+'Fireworks<b></b>'+icon('right'),()=>fireworksDialog(false))
 fireButton.id='fireButton'
 $('effects').prepend(fireButton)
 function fireworksDialog(edit){
@@ -54,7 +54,7 @@ function fireworksDialog(edit){
   layers.splice(pos,0,{...layer(edit?p.layers[l].name:'Fireworks'),fireworks:o,sparks:front})
   const n=p.frames.length
   const total=n*Math.max(1,Math.ceil(Math.max(p.fps/o.rate,2)/n))
-  const bursts=Fireworks.build(o,p.w,total,p.fps)
+  const bursts=Fireworks.build(o,p.w,total,p.fps,p.h)
   function make(i){
    const frame=p.frames[i%n].slice()
    if(edit)frame.splice(l,1)

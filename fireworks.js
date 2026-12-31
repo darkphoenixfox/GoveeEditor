@@ -1,11 +1,11 @@
-// A periodic particle simulation. Every launch is a function of its frame,
+﻿// A periodic particle simulation. Every launch is a function of its frame,
 // so scrubbing, previewing and exporting always give the same pixels.
 const Fireworks=(()=>{
  const tau=2*Math.PI
  const defaults={colors:[0xff2671,0x24eeff,0xffac20,0xa250ff],radius:7,rate:2,front:true,seed:1}
  const dim=(c,a)=>[16,8,0].reduce((v,s)=>v|(Math.round((c>>s&255)*a)<<s),0)
  const peak=c=>Math.max(c>>16,c>>8&255,c&255)
- function build(o,w,total,fps){
+ function build(o,w,total,fps,height=26){
   const seconds=total/fps
   const count=Math.max(1,Math.round(o.rate*seconds))
   const launches=Array.from({length:count},(_,i)=>{
@@ -13,15 +13,15 @@ const Fireworks=(()=>{
    return {
     start:i*seconds/count,
     x:Math.round(2+((n*.618034)%1)*(w-5)),
-    y:[3,21,10,4,22,15][i%6]+Math.round(Math.sin(n*17)),
+    y:Math.round([3,21,10,4,22,15][i%6]*height/26)+Math.round(Math.sin(n*17)),
     color:o.colors[i%o.colors.length],angle:n*2.4
    }
   })
   function frame(t){
-   const out=Array(26*w).fill(-1)
+   const out=Array(height*w).fill(-1)
    function dot(x,y,c){
     x=Math.round(x);y=Math.round(y)
-    if(x<0||x>=w||y<0||y>=26||!c)return
+    if(x<0||x>=w||y<0||y>=height||!c)return
     const j=y*w+x
     if(out[j]<0||peak(c)>peak(out[j]))out[j]=c
    }
@@ -30,7 +30,7 @@ const Fireworks=(()=>{
     const phase=((t/fps-start+.4)%seconds+seconds)%seconds-.4
     for(let age=phase;age<1.4;age+=seconds){
      if(age<-.00001){
-      const h=y-age*(26-y)/.4
+      const h=y-age*(height-y)/.4
       for(let j=0;j<3;j++)dot(x,h+j,dim(j?color:0xfffbc4,1-j*.35))
       continue
      }
@@ -55,7 +55,7 @@ const Fireworks=(()=>{
   return {count,frame}
  }
  function compose(w,layers,frame){
-  const a=Array(26*w).fill(0)
+  const a=Array(frame[0].length).fill(0)
   const banners=layers.filter(o=>o.visible&&o.banner).map(o=>o.banner)
   const seen=[]
   layers.forEach((item,j)=>{

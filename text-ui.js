@@ -1,7 +1,7 @@
-$('scrollText').onclick=()=>textDialog(false)
+﻿$('scrollText').onclick=()=>textDialog(false)
 function textDialog(edit){
  const previous=edit?p.layers[l].banner:null
- const defaults={message:'HAPPY 2027',face:'LED',height:12,top:7,bold:true,spacing:1,gap:5,first:color,second:0xffae22,mode:'Solid',direction:'Left',speed:p.fps}
+ const defaults={message:'HAPPY 2027',face:'LED',height:12,top:(p.h-12)/2,bold:true,spacing:1,gap:5,first:color,second:0xffae22,mode:'Solid',direction:'Left',speed:p.fps}
  Object.assign(defaults,{axis:'Vertical',third:0xfff897,fourth:0xff4b17})
  const initial={...defaults,...previous}
  const fields=`
@@ -10,8 +10,8 @@ function textDialog(edit){
    <label>Message<input id="message" maxlength="80" required></label>
    <label>Font<select id="face"><option value="LED">LED capitals</option><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Courier New</option></select></label>
    <label>Bold<input type="checkbox" id="bold"></label>
-   <label>Height (px)<input type="number" id="height" min="7" max="26" required></label>
-   <label>Top row (0–25)<input type="number" id="top" min="0" required></label>
+   <label>Height (px)<input type="number" id="height" min="7" max="${p.h}" required></label>
+   <label>Top row<input type="number" id="top" min="0" required></label>
    <label>Letter spacing (px)<input type="number" id="spacing" min="1" max="8" required></label>
    <label>Repeat gap (px)<input type="number" id="gap" min="0" max="60" required></label>
    <label>Color style<select id="mode"><option>Solid</option><option>Gradient</option><option>Words</option><option>Word gradients</option></select></label>
@@ -56,7 +56,7 @@ function textDialog(edit){
   $('axisRow').style.display=mode==='Gradient'||mode==='Word gradients'?'':'none'
   $('pairB').style.display=mode==='Word gradients'?'':'none'
   $('pairA').textContent=mode==='Word gradients'?'Odd words':mode==='Gradient'?'Start / end':'Colors'
-  const max=26-Number($('height').value)
+  const max=p.h-Number($('height').value)
   $('top').max=max
   if(e?.target===$('height')&&max>=0)$('top').value=Math.floor(max/2)
   if(!panel.querySelector(':invalid')){
@@ -73,7 +73,7 @@ function textDialog(edit){
     if(total>Math.max(600,p.frames.length))throw Error('Over 600 frames. Increase speed or shorten the message.')
     const travel=cycles*strip.period
     if(travel>=total*strip.period)throw Error('Lower the speed or raise the project FPS.')
-    const pixels=i=>strip.frame(p.w,Math.floor(i*travel/total)*(o.direction==='Left'?-1:1))
+    const pixels=i=>strip.frame(p.w,Math.floor(i*travel/total)*(o.direction==='Left'?-1:1),p.h)
     plan={o,total,pixels}
     tick=0;show()
     $('timing').textContent=total+' frames · '+(total/p.fps).toFixed(1)+' s · '+(travel*p.fps/total).toFixed(1)+' px/sec'
