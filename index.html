@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curtain Studio</title>
+<link rel="stylesheet" href="style.css">
+<header>
+<strong><svg viewBox="0 0 32 32" width="32" height="32" fill="#61f0c1"><path d="M1 6h5v15H1zm8-4h5v24H9zm8 5h5v22h-5zm8-4h5v19h-5z"/></svg>Curtain Studio</strong>
+<i></i><input id="name" aria-label="Project name" maxlength="60" title="Rename project"><span data-i="pen"></span>
+<b></b><button id="new" data-i="plus">New</button><button id="open" data-i="folder">Open</button><button id="save" data-i="save">Save</button><i></i>
+<select id="layout" aria-label="GIF export size"></select>
+<button class="primary" id="export" data-i="download">Export GIF</button>
+</header>
+<main>
+<aside>
+<h3>Tools</h3><div id="tools"></div>
+<hr><h3>Color</h3>
+<div class="field"><input type="color" id="color"><input id="hex" maxlength="7" aria-label="Hex color"><button data-i="pick" id="pick" title="Eyedropper (I)"></button></div>
+<div id="palette"></div>
+<hr><button id="import" class="box" data-i="image">Import image</button>
+</aside>
+<section>
+<nav><select id="size" aria-label="Curtain grid" title="Resize all frames"></select><b></b>
+<button id="undo" data-i="undo" title="Undo (Ctrl+Z)"></button><button id="redo" data-i="redo" title="Redo (Ctrl+Y)"></button>
+<i></i><button id="grid" data-i="grid" class="on">Grid</button><button id="onion" data-i="onion">Onion skin</button></nav>
+<div id="stage"><canvas id="board"></canvas></div>
+<nav class="status"><span id="coords"></span><b></b><button id="minus" data-i="minus" title="Zoom out"></button><button id="zoom" title="Fit to window"></button><button id="plus" data-i="plus" title="Zoom in"></button><i></i><button id="preview" data-i="eye">Preview</button></nav>
+</section>
+<aside>
+<div class="row"><h3>Layers</h3><b></b><button id="addLayer" title="Add layer" data-i="plus"></button></div>
+<div id="layers"></div>
+<div class="row"><button id="up" title="Move up" data-i="up"></button><button id="down" title="Move down" data-i="down"></button><button id="rename" title="Rename layer" data-i="pen"></button><b></b><button id="removeLayer" title="Delete layer" data-i="trash"></button></div>
+<hr><button class="box" id="scrollText"><strong>T</strong> Scrolling text</button>
+<h3 style="margin-top:18px">Effects</h3>
+<div id="effects"></div>
+</aside>
+</main>
+<footer>
+<nav><h2>Timeline</h2><i></i><button id="prev" title="Previous frame" data-i="prev"></button><button id="play" class="primary" title="Play or pause (Space)" data-i="play"></button><button id="next" title="Next frame" data-i="next"></button><span id="count"></span>
+<select id="fps" aria-label="Playback speed"></select>
+<b></b><button id="add" data-i="plus">Add frame</button><button id="copy" data-i="copy">Duplicate</button><i></i><button id="remove" data-i="trash" title="Delete frame"></button></nav>
+<div id="frames"></div></footer>
+<input hidden type="file" id="project" accept=".json"><input hidden type="file" id="file" accept="image/*">
+<dialog><form method="dialog"><h2 id="heading"></h2><div id="settings"></div><div class="row"><b></b><button type="button" id="cancel">Cancel</button><button class="primary" id="ok">Apply</button></div></form></dialog>
+<script src="gif.js"></script><script src="banner.js"></script><script src="fireworks.js"></script><script src="studio.js"></script><script src="text-ui.js"></script><script src="fireworks-ui.js"></script></html>

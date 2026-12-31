@@ -1,0 +1,73 @@
+*{box-sizing:border-box} :root{color-scheme:dark;--line:#30333d;--panel:#191b22;--accent:#69ebc3}
+body{margin:0;background:#101116;color:#edeff7;font:14px 'Segoe UI',sans-serif;min-width:940px;height:100dvh;min-height:690px;display:grid;grid-template-rows:66px 1fr 174px}
+header,nav,.row,.field,strong,button,span{display:flex;align-items:center;gap:8px}
+header,footer,aside{background:var(--panel)}header,nav{padding:0 20px;border-bottom:1px solid var(--line)}
+strong{font-size:19px;letter-spacing:-.6px}b{flex:1}i{height:20px;border-left:1px solid var(--line);margin:0 7px}
+button,input,select{font:500 13px 'Segoe UI',sans-serif;color:#cbd0dd;background:transparent;border:1px solid transparent;border-radius:7px;min-width:0}
+button,select{cursor:pointer;justify-content:center;height:34px;padding:0 9px;white-space:nowrap;flex-shrink:0}
+button:empty{padding:0}button.icon,.layer button{width:33px;padding:0}
+button:hover,input:hover{background:#2c303b;color:white}button:disabled{opacity:.34;cursor:default}
+.primary,.primary:hover{background:var(--accent);color:#082820;font-weight:650;padding:0 16px}.primary:hover{filter:brightness(1.12)}
+.on,.on:hover{color:var(--accent);background:#203934;border-color:#37695d}
+#name{width:135px;font-size:15px;font-weight:600;padding:6px;color:#eef0f6}span{color:#989fb2;font-size:13px}
+main{display:grid;grid-template-columns:clamp(182px,15vw,230px) minmax(0,1fr) clamp(210px,17vw,260px);min-height:0}
+aside{padding:18px;border-right:1px solid var(--line);overflow:auto}aside:last-child{border:0;border-left:1px solid var(--line)}
+h3{margin:6px 0 16px;color:#a6acbf;font-size:11px;text-transform:uppercase;letter-spacing:1.55px}
+.row h3,h2{margin:0}h2{font-size:16px;font-weight:600}
+#tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#tools button{flex-direction:column;height:58px;font-size:12px;gap:5px}
+button:not(.on).box,#tools button:not(.on),select,.field{background:#22252e;border:1px solid #343844;border-radius:7px}
+button.box:hover,#tools button:hover,.layer:hover{filter:brightness(1.24)}
+hr{border:0;border-top:1px solid var(--line);margin:21px 0}
+.field{padding:4px 5px;gap:3px}#hex{width:100%;font:13px Consolas,monospace}
+#color{width:34px;height:32px;flex-shrink:0;padding:0;cursor:pointer}::-webkit-color-swatch{border:none;border-radius:4px}
+#palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
+#palette button{height:auto;aspect-ratio:1;border:1px solid #ffffff24;border-radius:6px}
+#palette .chosen{outline:2px solid white;outline-offset:2px}
+.box{width:100%;height:40px}
+section{min-width:0;min-height:0;display:grid;grid-template-rows:58px minmax(0,1fr) 48px;background:#101117}
+nav{gap:4px;padding:0 16px}
+section nav{background:#15171e}
+#stage{overflow:auto;display:grid;align-items:safe center;justify-items:safe center;background:radial-gradient(#ffffff0c 1px,transparent 1px) 0 0/16px 16px}
+#board{touch-action:none;cursor:crosshair;box-shadow:0 0 0 7px #08090d,0 0 0 8px #32343f,0 14px 40px #0008;border-radius:2px;margin:14px}
+.status{border-top:1px solid var(--line);border-bottom:0}#zoom{width:50px}
+#layers{margin:12px 0 4px}.layer{display:flex;align-items:center;gap:7px;border-radius:7px;padding:8px 4px;cursor:pointer;border:1px solid transparent;margin-bottom:4px;font-size:13px}
+.layer.on{border-color:#38695d}.layer div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+canvas:not(#board){image-rendering:pixelated;background:#08090e;object-fit:contain}
+.layer canvas{width:44px;height:32px;border-radius:4px}
+#effects button{background:#22252e;border-color:#343844;justify-content:flex-start;gap:12px;margin:9px 0;height:48px;padding:0 13px}
+#effects svg:first-child{color:#88cfff}#effects button:nth-child(2) svg:first-child{color:#c19aff}#effects button:last-child svg:first-child{color:#ffac76}
+footer{overflow:hidden;border-top:1px solid var(--line);min-width:0}footer nav{height:58px;border:0;gap:7px}#count{min-width:68px;justify-content:center;font-variant-numeric:tabular-nums}
+#frames{display:flex;gap:10px;padding:4px 18px 6px;overflow:auto;scrollbar-width:thin}
+#frames button{height:82px;width:108px;padding:5px;flex-direction:column;gap:4px;font-size:12px}
+#frames canvas{width:96px;height:52px;border-radius:4px}
+dialog{background:var(--panel);color:white;width:360px;border:1px solid #414552;border-radius:14px;padding:23px}
+dialog::backdrop{background:#04050ac9}#settings{margin:22px 0;line-height:1.6;color:#cbd0dd}
+label{display:flex;align-items:center;justify-content:space-between;margin:12px 0;gap:8px}
+dialog input{background:#101117;padding:8px;width:145px}dialog input[type=checkbox]{width:auto;accent-color:var(--accent)}
+dialog:has(#screen){width:85vw}#screen{width:100%;height:60vh}
+@media(max-height:820px),(max-width:1100px){aside{padding:12px}hr{margin:14px 0}#tools button{height:47px}#palette{gap:6px}#palette button{max-height:27px;width:100%}nav{padding:0 8px;gap:1px}body{grid-template-rows:58px 1fr 160px}footer nav{height:49px}#effects button{height:40px}}
+
+
+#effects button{width:100%}#frames button{width:clamp(86px,calc((100vw - 150px)/12),118px)}#frames canvas{width:100%}#frames{overflow-y:hidden}#name+span{cursor:pointer}
+.typeEdit{margin-left:auto;color:var(--accent);font-weight:bold;flex-shrink:0}
+dialog:has(#typePanel){width:670px}
+#typePanel{display:grid;grid-template-columns:1.15fr 1fr;gap:26px}
+#typePanel label{margin:6px 0;font-size:13px}
+#typePanel input,#typePanel select{height:32px}
+#typePanel input[type=number]{width:82px}
+#typePanel input[type=color]{width:64px;padding:1px 3px;cursor:pointer}
+#typePanel input:disabled{opacity:.3}
+#typePanel .row{justify-content:space-between}
+#typePreview{width:100%;height:280px;border-radius:8px}
+#timing{color:var(--accent);font-size:13px}
+#typePanel small{color:#a6acbf}
+#layers{max-height:24vh;overflow:auto}
+@media(max-height:820px){#effects button{height:35px;margin:6px 0}#scrollText{height:35px}}
+#effects #fireButton svg:first-child{color:#ff81b1}
+#paints{margin:15px 0}#shuffle{margin:10px 0 16px}
+#typePanel #axisRow select{width:125px}
+#typePanel .row label{flex:1}
+#typePanel #pairA{font-size:13px;color:inherit}
+@media(max-height:820px){#effects button{height:32px;margin:4px 0}aside:last-child hr{margin:9px 0}aside:last-child h3{margin:8px 0!important}#layers{margin-top:5px}}
+@media(max-width:1060px){header{padding:0 10px;gap:4px}header i{margin:0 3px}header button:not(.primary){padding:0 5px}}
