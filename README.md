@@ -1,6 +1,8 @@
 # Curtain Studio
 
-Draw and animate pixel art for Govee LED curtains. Curtain Studio runs offline in a desktop browser and exports looping GIFs for Govee Home.
+**[Open Curtain Studio in your browser](https://darkphoenixfox.github.io/GoveeEditor/)**
+
+Draw and animate pixel art for Govee LED curtains and export looping GIFs for Govee Home. Use the online editor without installing anything, or [run it offline](#run-locally). Use **Save** to keep an editable copy of your project before closing the tab.
 
 ![Curtain Studio editing a heart-shaped firework on the 30 × 32 Pro grid, with the drawing tools, layers and animation timeline visible](curtain-studio.png)
 
@@ -63,3 +65,7 @@ Transfer the GIF to your phone, open the curtain's DIY controls in Govee Home an
 GIF supports 256 colors per frame. The editor preserves the composite colors within that limit and asks before reducing colors on frames that exceed it. Keep the project file to preserve layers and settings.
 
 Curtain Studio is an independent project unaffiliated with Govee.
+
+## License
+
+Released under the [MIT License](LICENSE).
